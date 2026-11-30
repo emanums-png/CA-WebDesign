@@ -114,35 +114,28 @@ footer a {
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
-/* MA - Images and cards (sleep.html and mentalHealth.html) */
+/* MA - Images (sleep.html and mentalHealth.html) */
 
-/* Same shadow for all my images and cards */
-.MA_banner,
-.MA_mainImage,
-.MA_listImage,
-.MA_card {
-	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
-}
-
-/* Same style for all my images */
-.MA_banner,
-.MA_mainImage,
-.MA_listImage {
-	object-fit: cover;
-	border-radius: 15px;
-}
-
-/* Different height for each image */
 .MA_banner {
 	height: 400px;
+	object-fit: cover;
+	object-position: center;
+	border-radius: 15px;
+	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
 .MA_mainImage {
 	height: 300px;
+	object-fit: cover;
+	border-radius: 15px;
+	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
 .MA_listImage {
 	height: 450px;
+	object-fit: cover;
+	border-radius: 15px;
+	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
 /* MA - Headings (sleep.html and mentalHealth.html) */
@@ -172,7 +165,9 @@ footer a {
 	flex-direction: column;
 	justify-content: space-evenly;
 }
-
+.MA_card {
+	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
+}
 /* Smaller title for dropdown menu*/
 @media (max-width: 575.98px) {
 	.title {
