@@ -170,3 +170,9 @@ footer a {
 .MA_card {
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
+/* Smaller title for dropdown menu*/
+@media (max-width: 575.98px) {
+	.title {
+		font-size: 1.5rem;
+	}
+}
