@@ -41,7 +41,7 @@ header {
 .navbar .nav-link.dropdown-toggle {
   color: var(--nav-text);
   background-color: var(--nav-bg);
-  border: 3px solid transparent;
+  border: 1px solid transparent;
   border-radius: 0.375rem;
   padding: 0.375rem 0.75rem;
   font-family: Inter, sans-serif;

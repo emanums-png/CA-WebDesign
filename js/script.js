@@ -24,5 +24,5 @@ if (didYouKnowButton) {
 //MA - Confirm box for external links, sleep.html and mentalHealth.html
 
 function confirmRedirect() {
-	return confirm('You Will be Redirected to an External Website. Do you Want to Continue?');
+	return confirm('You will be redirected to an external website. Do you want to continue?');
 }
