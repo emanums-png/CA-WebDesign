@@ -92,3 +92,92 @@ if (moodForm) {
 		moodResult.classList.remove("d-none");
 	});
 }
+
+//CF - external link buttons
+
+document.querySelectorAll('.external-link').forEach(function (link) {
+  link.addEventListener('click', function (e) {
+    var ok = confirm('You will be redirected to another website. Do you want to continue?');
+    if (!ok) {
+      e.preventDefault(); // cancels the click and the users stays on the page
+    }
+  });
+});
+
+//CF - responsive quiz
+
+  const questions   = document.querySelectorAll('.quiz-question');
+  const actionBtn   = document.getElementById('actionBtn');
+  const restartBtn  = document.getElementById('restartBtn');
+  const warning     = document.getElementById('warning');
+  const result      = document.getElementById('result');
+  const progressBar = document.getElementById('progressBar');
+  const progressTxt = document.getElementById('progressText');
+  const counter     = document.getElementById('questionCounter');
+  const progressEl  = progressBar.parentElement;
+
+  const total = questions.length;
+  let current  = 0;
+  let score    = 0;
+  let answered = false; // true after clicking in submit 
+
+  function updateProgress(done) {
+    const percent = Math.round((done / total) * 100);
+    progressBar.style.width = percent + '%';
+    progressTxt.textContent = percent + '%';
+    progressEl.setAttribute('aria-valuenow', percent);
+  }
+
+  actionBtn.addEventListener('click', () => {
+    const question = questions[current];
+
+    // 1) check answer
+    if (!answered) {
+      const selected = question.querySelector('input:checked');
+
+      if (!selected) {
+        warning.classList.remove('d-none');
+        return;
+      }
+      warning.classList.add('d-none');
+
+      const correct = question.querySelector('input[data-correct="true"]');
+
+      // correct option stays green
+      correct.nextElementSibling.classList.add('bg-success', 'text-white', 'rounded', 'px-2');
+
+      if (selected === correct) {
+        score++;
+      } else {
+        // correct option stays red
+        selected.nextElementSibling.classList.add('bg-danger', 'text-white', 'rounded', 'px-2');
+      }
+
+      // locks this question's options
+      question.querySelectorAll('input').forEach(input => input.disabled = true);
+
+      answered = true;
+      updateProgress(current + 1);
+      actionBtn.textContent = (current === total - 1) ? 'Finish' : 'Next';
+      return;
+    }
+
+    // 2) restart or finish options and displays results
+    if (current < total - 1) {
+      question.classList.add('d-none');
+      current++;
+      questions[current].classList.remove('d-none');
+      counter.textContent = `Question ${current + 1} of ${total}`;
+      answered = false;
+      actionBtn.textContent = 'Submit';
+    } else {
+      question.classList.add('d-none');
+      result.textContent = `You got ${score} out of ${total} questions right!`;
+      result.classList.remove('d-none');
+      counter.textContent = 'Quiz finished';
+      actionBtn.classList.add('d-none');
+      restartBtn.classList.remove('d-none');
+    }
+  });
+
+  restartBtn.addEventListener('click', () => location.reload());
