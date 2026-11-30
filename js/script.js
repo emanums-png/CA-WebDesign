@@ -21,42 +21,74 @@ if (didYouKnowButton) {
 }
 
 
-//MA - Confirm box for external links, sleep.html and mentalHealth.html
+//MA - Warning for external links (sleep and mentalHealth)
+// INNOVATION: JS finds the external links by itself
+// It checks if the link goes to another website
 
-function confirmRedirect() {
-	return confirm('You will be redirected to an external website. Do you want to continue?');
+// Only runs on MA's pages
+if (document.querySelector(".MA_title")) {
+	const pageLinks = document.querySelectorAll("main a");
+
+	pageLinks.forEach(function (link) {
+		// External link = different website
+		if (link.hostname !== window.location.hostname) {
+			// Makes the new tab safer
+			link.setAttribute("rel", "noopener noreferrer");
+
+			// Asks before leaving
+			link.addEventListener("click", function (event) {
+				if (!confirm('You will be redirected to an external website. Do you want to continue?')) {
+					event.preventDefault();
+				}
+			});
+		}
+	});
 }
 
-//MA - Mood Check form, mentalHealth.html
+//MA - Mood Check form (mentalHealth)
 
 const moodForm = document.getElementById("MA_moodForm");
 const moodSelect = document.getElementById("MA_moodSelect");
 const moodResult = document.getElementById("MA_moodResult");
 
-// One tip for each mood, based on the Tips for Mental Well-Being list
-const moodTips = {
-	great: "Great to hear! Keep active with hobbies and activities you like.",
-	okay: "Try to learn something new today, it can boost your confidence.",
-	stressed: "Pay attention to the present and get a good amount of sleep.",
-	sad: "Speak freely about how you feel. Talk with someone you can trust."
-};
-
-// Only runs on the page that has the form
+// Only runs if the form exists
 if (moodForm) {
+
+	// INNOVATION: remembers the last mood with localStorage
+	const savedMood = localStorage.getItem("MA_mood");
+	if (savedMood) {
+		moodSelect.value = savedMood;
+	}
+
 	moodForm.addEventListener("submit", function (event) {
 		// Stops the page from reloading
 		event.preventDefault();
 
-		// If nothing was chosen, show the Bootstrap error message
-		if (!moodForm.checkValidity()) {
-			moodForm.classList.add("was-validated");
+		// Nothing chosen = show error
+		if (moodSelect.value === "") {
+			moodSelect.classList.add("is-invalid");
 			moodResult.classList.add("d-none");
 			return;
 		}
 
-		// Valid answer: remove the error style and show the tip
-		moodForm.classList.remove("was-validated");
-		moodResult.textContent = moodTips[moodSelect.value];
+		// Removes the error
+		moodSelect.classList.remove("is-invalid");
+
+		// INNOVATION: saves the mood
+		localStorage.setItem("MA_mood", moodSelect.value);
+
+		// Shows a tip for each mood
+		if (moodSelect.value === "great") {
+			moodResult.textContent = "Great to hear! Keep active with hobbies and activities you like.";
+		} else if (moodSelect.value === "okay") {
+			moodResult.textContent = "Try to learn something new today, it can boost your confidence.";
+		} else if (moodSelect.value === "stressed") {
+			moodResult.textContent = "Pay attention to the present and get a good amount of sleep.";
+		} else if (moodSelect.value === "sad") {
+			moodResult.textContent = "Speak freely about how you feel. Talk with someone you can trust.";
+		}
+
+		// Shows the tip
 		moodResult.classList.remove("d-none");
 	});
 }
