@@ -61,7 +61,7 @@ header {
 .navbar .nav-link.dropdown-toggle.show {
   color: var(--nav-text-hover);
   background-color: var(--nav-bg-hover);
-  border: none;
+  border: solid white;
 }
 .navbar .navbar-nav {
   gap: 0.5rem;
