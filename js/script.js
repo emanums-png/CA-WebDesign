@@ -26,3 +26,37 @@ if (didYouKnowButton) {
 function confirmRedirect() {
 	return confirm('You will be redirected to an external website. Do you want to continue?');
 }
+
+//MA - Mood Check form, mentalHealth.html
+
+const moodForm = document.getElementById("MA_moodForm");
+const moodSelect = document.getElementById("MA_moodSelect");
+const moodResult = document.getElementById("MA_moodResult");
+
+// One tip for each mood, based on the Tips for Mental Well-Being list
+const moodTips = {
+	great: "Great to hear! Keep active with hobbies and activities you like.",
+	okay: "Try to learn something new today, it can boost your confidence.",
+	stressed: "Pay attention to the present and get a good amount of sleep.",
+	sad: "Speak freely about how you feel. Talk with someone you can trust."
+};
+
+// Only runs on the page that has the form
+if (moodForm) {
+	moodForm.addEventListener("submit", function (event) {
+		// Stops the page from reloading
+		event.preventDefault();
+
+		// If nothing was chosen, show the Bootstrap error message
+		if (!moodForm.checkValidity()) {
+			moodForm.classList.add("was-validated");
+			moodResult.classList.add("d-none");
+			return;
+		}
+
+		// Valid answer: remove the error style and show the tip
+		moodForm.classList.remove("was-validated");
+		moodResult.textContent = moodTips[moodSelect.value];
+		moodResult.classList.remove("d-none");
+	});
+}

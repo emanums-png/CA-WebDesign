@@ -73,7 +73,7 @@
 
 		<!-- SECTION 3 With Cards, Header 3's and Description -->
 		<section class="container-fluid py-5 border-top border-bottom">
-			<div class="row row-cols-1 row-cols-md-2 g-4">
+			<div class="row row-cols-1 row-cols-md-3 g-4">
 				<div class="col">
 					<div class="card h-100 MA_card">
 						<div class="card-body">
@@ -92,6 +92,27 @@
 						</div>
 					</div>
 				</div>
+				<!-- MA - Mood Check card with form (validated with JS) -->
+				<div class="col">
+					<div class="card h-100 MA_card">
+						<div class="card-body">
+							<h3 class="h5 card-title MA_cardTitle">How are you feeling?</h3>
+							<p class="card-text">Choose how you feel today and get a tip for your well-being.</p>
+							<form id="MA_moodForm" novalidate>
+								<select class="form-select form-select-sm mb-2" id="MA_moodSelect" required>
+									<option value="" selected>Choose...</option>
+									<option value="great">Great</option>
+									<option value="okay">Okay</option>
+									<option value="stressed">Stressed</option>
+									<option value="sad">Sad</option>
+								</select>
+								<div class="invalid-feedback mb-2">Please choose how you feel.</div>
+								<button type="submit" class="btn btn-outline-dark btn-sm">Check</button>
+							</form>
+							<div id="MA_moodResult" class="alert alert-info d-none mt-3 mb-0"></div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</section>
 
@@ -103,7 +124,7 @@
 					<div class="card flex-grow-1 MA_card">
 						<div class="card-body MA_listBody">
 							<ul class="MA_list">
-								<li>Connect yourself with people like family, friends and colleagues.</li>
+								<li>Connect with people like family, friends and colleagues.</li>
 								<li>Keep active with hobbies and activities you like.</li>
 								<li>Learn new things to gain more confidence in yourself.</li>
 								<li>Help others, little gestures of kindness always count.</li>
