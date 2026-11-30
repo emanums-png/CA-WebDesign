@@ -123,18 +123,21 @@ footer a {
 	object-fit: cover;
 	object-position: center;
 	border-radius: 15px;
+	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
 .MA_mainImage {
 	height: 300px;
 	object-fit: cover;
 	border-radius: 15px;
+	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
 .MA_listImage {
 	height: 450px;
 	object-fit: cover;
 	border-radius: 15px;
+	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
 /* MA - Headings (sleep.html and mentalHealth.html) */
@@ -163,4 +166,7 @@ footer a {
 	display: flex;
 	flex-direction: column;
 	justify-content: space-evenly;
+}
+.MA_card {
+	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
