@@ -188,3 +188,22 @@ footer a {
 .card{
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
+
+/*CF - Correction to titles fit on the banner images exactly as my wireframes (food.html and smoking.html)*/
+.CF_banner {
+  position: relative;
+  display: inline-block; 
+  width: 100%;
+}
+
+.CF_banner .CF_images {
+  display: block;   
+  width: 100%;
+  height: auto;
+}
+
+.CF_banner_label {
+  position: absolute;
+  bottom: 1rem;     
+  left: 1rem;       
+}

@@ -92,3 +92,205 @@ if (moodForm) {
 		moodResult.classList.remove("d-none");
 	});
 }
+
+//CF - external link buttons
+
+document.querySelectorAll('.external-link').forEach(function (link) {
+  link.addEventListener('click', function (e) {
+    var ok = confirm('You will be redirected to another website. Do you want to continue?');
+    if (!ok) {
+      e.preventDefault(); // cancels the click and the users stays on the page
+    }
+  });
+});
+
+//EM - Quiz, ScreenTime
+
+const quizQuestions = [
+	{
+		question: "What is the 20-20-20 rule for your eyes?",
+		options: ["Use the screen for 20 minutes and rest for 20 minutes",
+		 "Every 20 minutes, look at something about 6 metres away for 20 seconds",
+		  "Keep the screen 20 centimetres away from your eyes"],
+		answer: "b"
+	},
+	{
+		question: "How long before going to sleep is it recommended to stop using screens?",
+		options: ["5 minutes", "About 1 hour", "There is no need to stop"],
+		answer: "b"
+	},
+	{
+		question: "Which habit helps you have a healthier relationship with your phone?",
+		options: ["Checking your phone as soon as you wake up", "Leaving notifications on all night", "Keeping your phone out of the bedroom at night"],
+		answer: "c"
+	}
+
+];
+
+let currentQuestion = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let quizFinished = false;
+
+const quizQuestion = document.getElementById("quiz-question");
+const quizLabelA = document.getElementById("labelA");
+const quizLabelB = document.getElementById("labelB");
+const quizLabelC = document.getElementById("labelC");
+const quizButton = document.getElementById("check-btn");
+const quizFeedback = document.getElementById("quiz-feedback");
+
+function showQuestion() {
+	const current = quizQuestions[currentQuestion];
+	quizQuestion.textContent = current.question;
+	quizLabelA.textContent = current.options[0];
+	quizLabelB.textContent = current.options[1];
+	quizLabelC.textContent = current.options[2];
+}
+
+function checkAnswer(){
+	if (quizFinished) {
+		restartQuiz();
+		return;
+	}
+
+	if (quizAnswered){
+		nextQuestion();
+		return;
+	}
+
+	const selected = document.querySelector('input[name="answer"]:checked');
+
+	if (!selected) {
+		quizFeedback.textContent = "Please choose an answer.";
+		return;
+	}
+
+	const current = quizQuestions[currentQuestion];
+
+	if (selected.value === current.answer) {
+		quizFeedback.textContent = "Correct!";
+		quizScore++;
+	} else {
+		quizFeedback.textContent = "Not quite.";
+	}
+
+	quizAnswered = true;
+	quizButton.textContent = "Next question";
+}
+
+function nextQuestion() {
+	currentQuestion++;
+	if (currentQuestion === quizQuestions.length){
+		quizFeedback.textContent = "You got " + quizScore + " out of " + quizQuestions.length + ".";
+		quizFinished = true;
+		quizButton.textContent = "Restart quiz";
+		return;
+	}
+	quizAnswered = false;
+	quizButton.textContent = "Check answer";
+	quizFeedback.textContent = "";
+	const selected = document.querySelector('input[name="answer"]:checked');
+	if (selected){
+		selected.checked = false;
+	}
+	showQuestion();
+}
+
+function restartQuiz() {
+	currentQuestion = 0;
+	quizScore = 0;
+	quizAnswered = false;
+	quizFinished = false;
+	quizButton.textContent = "Check answer";
+	quizFeedback.textContent = "";
+	const selected = document.querySelector('input[name="answer"]:checked');
+	if (selected){
+		selected.checked = false;
+	}
+	showQuestion();
+
+}
+
+if (quizButton){
+	showQuestion();
+	quizButton.addEventListener("click", checkAnswer);
+}
+
+
+//CF - responsive quiz
+
+  const questions   = document.querySelectorAll('.quiz-question');
+  const actionBtn   = document.getElementById('actionBtn');
+  const restartBtn  = document.getElementById('restartBtn');
+  const warning     = document.getElementById('warning');
+  const result      = document.getElementById('result');
+  const progressBar = document.getElementById('progressBar');
+  const progressTxt = document.getElementById('progressText');
+  const counter     = document.getElementById('questionCounter');
+  const progressEl  = progressBar.parentElement;
+
+  const total = questions.length;
+  let current  = 0;
+  let score    = 0;
+  let answered = false; // true after clicking in submit 
+
+  function updateProgress(done) {
+    const percent = Math.round((done / total) * 100);
+    progressBar.style.width = percent + '%';
+    progressTxt.textContent = percent + '%';
+    progressEl.setAttribute('aria-valuenow', percent);
+  }
+
+  actionBtn.addEventListener('click', () => {
+    const question = questions[current];
+
+    // 1) check answer
+    if (!answered) {
+      const selected = question.querySelector('input:checked');
+
+      if (!selected) {
+        warning.classList.remove('d-none');
+        return;
+      }
+      warning.classList.add('d-none');
+
+      const correct = question.querySelector('input[data-correct="true"]');
+
+      // correct option stays green
+      correct.nextElementSibling.classList.add('bg-success', 'text-white', 'rounded', 'px-2');
+
+      if (selected === correct) {
+        score++;
+      } else {
+        // correct option stays red
+        selected.nextElementSibling.classList.add('bg-danger', 'text-white', 'rounded', 'px-2');
+      }
+
+      // locks this question's options
+      question.querySelectorAll('input').forEach(input => input.disabled = true);
+
+      answered = true;
+      updateProgress(current + 1);
+      actionBtn.textContent = (current === total - 1) ? 'Finish' : 'Next';
+      return;
+    }
+
+    // 2) restart or finish options and displays results
+    if (current < total - 1) {
+      question.classList.add('d-none');
+      current++;
+      questions[current].classList.remove('d-none');
+      counter.textContent = `Question ${current + 1} of ${total}`;
+      answered = false;
+      actionBtn.textContent = 'Submit';
+    } else {
+      question.classList.add('d-none');
+      result.textContent = `You got ${score} out of ${total} questions right!`;
+      result.classList.remove('d-none');
+      counter.textContent = 'Quiz finished';
+      actionBtn.classList.add('d-none');
+      restartBtn.classList.remove('d-none');
+    }
+  });
+
+  restartBtn.addEventListener('click', () => location.reload());
