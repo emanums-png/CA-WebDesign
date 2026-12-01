@@ -105,7 +105,8 @@ document.querySelectorAll('.external-link').forEach(function (link) {
 });
 
 //EM - Quiz, ScreenTime
-
+// INNOVATION: an array of objects.
+// Each object stores one question, its 3 options and the correct answer.
 const quizQuestions = [
 	{
 		question: "What is the 20-20-20 rule for your eyes?",
