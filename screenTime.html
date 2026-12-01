@@ -37,7 +37,7 @@
 									Topics
 								</a>
 								<ul class="dropdown-menu dropdown-menu-end">
-									<li><a class="dropdown-item" href="screenTime.html">Screen Time & Well-being</a></li>
+									<li><a class="dropdown-item" href="screenTime.html">Screen Time & Well-Being</a></li>
 									<li><a class="dropdown-item" href="activity.html">Physical Activity</a></li>
 									<li><a class="dropdown-item" href="healthSystem.html">Access to Health System</a></li>
 									<li><a class="dropdown-item" href="mentalHealth.html">Mental Health</a></li>
@@ -94,7 +94,7 @@
 								<div class="card-body">
 									<p class="h3">71%</p>
 									<p class="card-text">People aged 15 to 24 in Ireland spend more than two hours a day on social media.</p>
-									<a class="btn btn-dark" href="https://www.cso.ie/en/releasesandpublications/ep/p-ihsmr/irishhealthsurvey-mainresults2025/socialmediause/" target="_blank" rel="noopener noreferrer">Source</a>
+									<a class="btn btn-dark" href="https://www.cso.ie/en/releasesandpublications/ep/p-ihsmr/irishhealthsurvey-mainresults2025/socialmediause/" target="_blank" rel="noopener noreferrer" onclick="return confirmRedirect()">Source</a>
 								</div>
 							</div>
 						</div>
@@ -104,7 +104,7 @@
 								<div class="card-body">
 									<p class="h3">11%</p>
 									<p class="card-text">Of teenagers in Europe had problematic social media use in 2022, compared to 7% in 2018.</p>
-									<a class="btn btn-dark" href="https://www.who.int/europe/news-room/25-09-2024-teens--screens-and-mental-health" target="_blank" rel="noopener noreferrer">Source</a>
+									<a class="btn btn-dark" href="https://www.who.int/europe/news-room/25-09-2024-teens--screens-and-mental-health" target="_blank" rel="noopener noreferrer" onclick="return confirmRedirect()">Source</a>
 								</div>
 							</div>
 						</div>
@@ -114,7 +114,7 @@
 								<div class="card-body">
 									<p class="h3">1 in 3</p>
 									<p class="card-text">Young women (32.5%) aged 15 to 24 in Ireland said that social media had a negative impact on their mental health.</p>
-									<a class="btn btn-dark" href="https://www.cso.ie/en/releasesandpublications/ep/p-ihsmr/irishhealthsurvey-mainresults2025/keyfindings/" target="_blank" rel="noopener noreferrer">Source</a>
+									<a class="btn btn-dark" href="https://www.cso.ie/en/releasesandpublications/ep/p-ihsmr/irishhealthsurvey-mainresults2025/keyfindings/" target="_blank" rel="noopener noreferrer" onclick="return confirmRedirect()">Source</a>
 								</div>
 							</div>
 						</div>
@@ -124,7 +124,7 @@
 								<div class="card-body">
 									<p class="h3">1 hour</p>
 									<p class="card-text">Is the recommended amount of time to spend away from screens before bed, because the blue light from screens can make it harder to fall asleep.</p>
-									<a class="btn btn-dark" href="https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/" target="_blank" rel="noopener noreferrer">Source</a>
+									<a class="btn btn-dark" href="https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/" target="_blank" rel="noopener noreferrer" onclick="return confirmRedirect()">Source</a>
 								</div>
 							</div>
 						</div>
@@ -146,15 +146,15 @@
 
 									<div class="form-check option6">
 										<input class="form-check-input" type="radio" name="answer" id="optionA" value="a">
-										<label class="form-check-label" for="optionA">Answer option A</label>
+										<label class="form-check-label" for="optionA" id="labelA">Answer option A</label>
 									</div>
 									<div class="form-check option6">
 										<input class="form-check-input" type="radio" name="answer" id="optionB" value="b">
-										<label class="form-check-label" for="optionB">Answer option B</label>
+										<label class="form-check-label" for="optionB" id="labelB">Answer option B</label>
 									</div>
 									<div class="form-check mb-3 option6">
 										<input class="form-check-input" type="radio" name="answer" id="optionC" value="c">
-										<label class="form-check-label" for="optionC">Answer option C</label>
+										<label class="form-check-label" for="optionC" id="labelC">Answer option C</label>
 									</div>
 
 									<div class="row g-3 align-items-center">
@@ -244,5 +244,7 @@
 
 		<!-- Bootstrap JS (makes the dropdown open) -->
 		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+		<!-- External JS -->
+		<script src="js/script.js"></script>
 	</body>
 </html>

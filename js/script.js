@@ -104,6 +104,119 @@ document.querySelectorAll('.external-link').forEach(function (link) {
   });
 });
 
+//EM - Quiz, ScreenTime
+
+const quizQuestions = [
+	{
+		question: "What is the 20-20-20 rule for your eyes?",
+		options: ["Use the screen for 20 minutes and rest for 20 minutes",
+		 "Every 20 minutes, look at something about 6 metres away for 20 seconds",
+		  "Keep the screen 20 centimetres away from your eyes"],
+		answer: "b"
+	},
+	{
+		question: "How long before going to sleep is it recommended to stop using screens?",
+		options: ["5 minutes", "About 1 hour", "There is no need to stop"],
+		answer: "b"
+	},
+	{
+		question: "Which habit helps you have a healthier relationship with your phone?",
+		options: ["Checking your phone as soon as you wake up", "Leaving notifications on all night", "Keeping your phone out of the bedroom at night"],
+		answer: "c"
+	}
+
+];
+
+let currentQuestion = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let quizFinished = false;
+
+const quizQuestion = document.getElementById("quiz-question");
+const quizLabelA = document.getElementById("labelA");
+const quizLabelB = document.getElementById("labelB");
+const quizLabelC = document.getElementById("labelC");
+const quizButton = document.getElementById("check-btn");
+const quizFeedback = document.getElementById("quiz-feedback");
+
+function showQuestion() {
+	const current = quizQuestions[currentQuestion];
+	quizQuestion.textContent = current.question;
+	quizLabelA.textContent = current.options[0];
+	quizLabelB.textContent = current.options[1];
+	quizLabelC.textContent = current.options[2];
+}
+
+function checkAnswer(){
+	if (quizFinished) {
+		restartQuiz();
+		return;
+	}
+
+	if (quizAnswered){
+		nextQuestion();
+		return;
+	}
+
+	const selected = document.querySelector('input[name="answer"]:checked');
+
+	if (!selected) {
+		quizFeedback.textContent = "Please choose an answer.";
+		return;
+	}
+
+	const current = quizQuestions[currentQuestion];
+
+	if (selected.value === current.answer) {
+		quizFeedback.textContent = "Correct!";
+		quizScore++;
+	} else {
+		quizFeedback.textContent = "Not quite.";
+	}
+
+	quizAnswered = true;
+	quizButton.textContent = "Next question";
+}
+
+function nextQuestion() {
+	currentQuestion++;
+	if (currentQuestion === quizQuestions.length){
+		quizFeedback.textContent = "You got " + quizScore + " out of " + quizQuestions.length + ".";
+		quizFinished = true;
+		quizButton.textContent = "Restart quiz";
+		return;
+	}
+	quizAnswered = false;
+	quizButton.textContent = "Check answer";
+	quizFeedback.textContent = "";
+	const selected = document.querySelector('input[name="answer"]:checked');
+	if (selected){
+		selected.checked = false;
+	}
+	showQuestion();
+}
+
+function restartQuiz() {
+	currentQuestion = 0;
+	quizScore = 0;
+	quizAnswered = false;
+	quizFinished = false;
+	quizButton.textContent = "Check answer";
+	quizFeedback.textContent = "";
+	const selected = document.querySelector('input[name="answer"]:checked');
+	if (selected){
+		selected.checked = false;
+	}
+	showQuestion();
+
+}
+
+if (quizButton){
+	showQuestion();
+	quizButton.addEventListener("click", checkAnswer);
+}
+
+
 //CF - responsive quiz
 
   const questions   = document.querySelectorAll('.quiz-question');
