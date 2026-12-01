@@ -114,8 +114,9 @@ footer a {
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
-/* MA - Images and cards (sleep.html and mentalHealth.html) */
+/* MA - Images (sleep.html and mentalHealth.html) */
 
+<<<<<<< HEAD
 /* Same shadow for all MA images and cards */
 .MA_banner,
 .MA_mainImage,
@@ -133,16 +134,28 @@ footer a {
 }
 
 /* Different height for each image */
+=======
+>>>>>>> 2296feafe817945a8471b220b1d496248d5610e7
 .MA_banner {
 	height: 400px;
+	object-fit: cover;
+	object-position: center;
+	border-radius: 15px;
+	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
 .MA_mainImage {
 	height: 300px;
+	object-fit: cover;
+	border-radius: 15px;
+	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
 .MA_listImage {
 	height: 450px;
+	object-fit: cover;
+	border-radius: 15px;
+	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
 /* MA - Headings (sleep.html and mentalHealth.html) */
@@ -172,7 +185,9 @@ footer a {
 	flex-direction: column;
 	justify-content: space-evenly;
 }
-
+.MA_card {
+	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
+}
 /* Smaller title for dropdown menu*/
 @media (max-width: 575.98px) {
 	.title {
@@ -187,4 +202,22 @@ footer a {
 
 .card{
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
+}
+/*CF - Correction to titles fit on the banner images exactly as my wireframes (food.html and smoking.html)*/
+.CF_banner {
+  position: relative;
+  display: inline-block; 
+  width: 100%;
+}
+
+.CF_banner .CF_images {
+  display: block;   
+  width: 100%;
+  height: auto;
+}
+
+.CF_banner_label {
+  position: absolute;
+  bottom: 1rem;     
+  left: 1rem;       
 }
