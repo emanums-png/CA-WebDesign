@@ -116,7 +116,7 @@ footer a {
 
 /* MA - Images and cards (sleep.html and mentalHealth.html) */
 
-/* Same shadow for all my images and cards */
+/* Same shadow for all MA images and cards */
 .MA_banner,
 .MA_mainImage,
 .MA_listImage,
@@ -124,7 +124,7 @@ footer a {
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
-/* Same style for all my images */
+/* Same style for all MA images */
 .MA_banner,
 .MA_mainImage,
 .MA_listImage {
