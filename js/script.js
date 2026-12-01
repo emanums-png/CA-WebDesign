@@ -219,6 +219,8 @@ if (quizButton){
 
 //CF - responsive quiz
 
+if(document.getElementById("actionBtn")){
+	
   const questions   = document.querySelectorAll('.quiz-question');
   const actionBtn   = document.getElementById('actionBtn');
   const restartBtn  = document.getElementById('restartBtn');
@@ -294,3 +296,4 @@ if (quizButton){
   });
 
   restartBtn.addEventListener('click', () => location.reload());
+}
