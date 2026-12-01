@@ -12,7 +12,7 @@ const didYouKnowButton = document.getElementById("fact-btn");
 
 function showNextFact(){
 	currentFact++;
-	currentFact = currentFact % facts.length;
+	currentFact = currentFact % facts.length; //Modulo restart from the first question.
 	didYouKnowText.textContent = facts[currentFact];
 }
 
@@ -185,7 +185,7 @@ function checkAnswer(){
 	quizButton.textContent = "Next question";
 }
 
-// It will move to the next question and track whether the quiz is finished.
+// Moves to the next question and track whether the quiz is finished.
 function nextQuestion() {
 	currentQuestion++;
 	if (currentQuestion === quizQuestions.length){
@@ -204,7 +204,7 @@ function nextQuestion() {
 	showQuestion();
 }
 
-//it will bring all the variables, button text content, to the first stage, and call showQuestion function.
+//Resets all the variables and the button text to the start, then calls showQuestion.
 function restartQuiz() {
 	currentQuestion = 0;
 	quizScore = 0;
@@ -219,7 +219,7 @@ function restartQuiz() {
 	showQuestion();
 
 }
-//Quiz button will call showQuestion() and on click it will call checkAnswer function.
+//If the quiz exists on this page, shows the first question and calls checkAnswer when the button is clicked.
 if (quizButton){
 	showQuestion();
 	quizButton.addEventListener("click", checkAnswer);

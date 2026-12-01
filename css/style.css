@@ -68,6 +68,7 @@ header {
   margin-right: 0 !important;
 }
 
+/* EM - fix the banner (screenTime.html)*/
 .banner_ST {
 	height: 450px;
 	object-fit: cover;
