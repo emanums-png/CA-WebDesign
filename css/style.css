@@ -93,23 +93,27 @@ footer a {
   background-color: #17324d;
 }
 
+/*EM - cards images (inde.html and ScreenTime.html)*/
 .card-img-top {
   height: 225px;
   object-fit: cover;
   object-position: top;
 }
 
+/*EM - Images formats (inde.html and ScreenTime.html)*/
 .EM_image {
   border-radius: 15px;
   box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
+/*EM - correct image cards(ScreenTime.html)*/
 .EM_relatedTopic {
   height: 130px;
   object-fit: cover;
   object-position: top;
 }
 
+/*EM - cards formats (inde.html and ScreenTime.html)*/
 .EM_card {
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
