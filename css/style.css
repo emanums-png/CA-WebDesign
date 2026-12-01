@@ -231,3 +231,9 @@ footer a {
   	font-size: 0.95rem;
   }
 }
+/* MA - Phone menu for all pages: Topics dropdown floats over the page */
+@media (max-width: 991.98px) {
+	.navbar-nav .dropdown-menu {
+		position: absolute;
+	}
+}
