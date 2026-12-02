@@ -122,7 +122,6 @@ footer a {
 /* MA - Images, Cards, List Box and Headings (sleep.html and mentalHealth.html) */
 
 /* MA - Same shadow for all MA images and cards */
-
 .MA_banner,
 .MA_mainImage,
 .MA_listImage,
@@ -130,8 +129,7 @@ footer a {
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
-/* MA - rounded corners and no stretching */
-
+/* MA - Rounded corners and no stretching */
 .MA_banner,
 .MA_mainImage,
 .MA_listImage {
@@ -140,7 +138,6 @@ footer a {
 }
 
 /* MA - Different height for each image */
-
 .MA_banner {
 	height: 400px;
 }
@@ -154,7 +151,6 @@ footer a {
 }
 
 /* MA - Headings (sleep.html and mentalHealth.html) */
-
 .MA_title,
 .MA_subtitle {
 	color: #17324d;
@@ -168,7 +164,6 @@ footer a {
 }
 
 /* MA - List box (sleep.html and mentalHealth.html) */
-
 .MA_listBody {
 	display: flex;
 	flex-direction: column;

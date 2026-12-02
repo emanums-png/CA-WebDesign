@@ -40,7 +40,7 @@ if (document.querySelector(".MA_title")) {
 	});
 }
 
-// MA - Mood Check form (mentalHealth)
+//MA - Mood Check form (mentalHealth)
 const moodForm = document.getElementById("MA_moodForm");
 const moodSelect = document.getElementById("MA_moodSelect");
 const moodResult = document.getElementById("MA_moodResult");
