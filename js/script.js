@@ -20,22 +20,18 @@ if (didYouKnowButton) {
 	didYouKnowButton.addEventListener("click", showNextFact);
 }
 
-
 //MA - Warning for external links (sleep and mentalHealth)
-// INNOVATION: JS finds the external links by itself
-// It checks if the link goes to another website
-
-// Only runs on MA's pages
+// MA - Only on my pages
 if (document.querySelector(".MA_title")) {
 	const pageLinks = document.querySelectorAll("main a");
 
 	pageLinks.forEach(function (link) {
-		// External link = different website
+		//MA - If the link is from another site
 		if (link.hostname !== window.location.hostname) {
-			// Makes the new tab safer
+			//MA - For security in the new tab
 			link.setAttribute("rel", "noopener noreferrer");
 
-			// Asks before leaving
+			//MA - Asks before leaving
 			link.addEventListener("click", function (event) {
 				if (!confirm('You will be redirected to an external website. Do you want to continue?')) {
 					event.preventDefault();
@@ -51,33 +47,32 @@ const moodForm = document.getElementById("MA_moodForm");
 const moodSelect = document.getElementById("MA_moodSelect");
 const moodResult = document.getElementById("MA_moodResult");
 
-// Only runs if the form exists
+//MA - So it doesn't give an error on sleep page
 if (moodForm) {
 
-	// INNOVATION: remembers the last mood with localStorage
+	//MA - localStorage remembers the last mood
 	const savedMood = localStorage.getItem("MA_mood");
 	if (savedMood) {
 		moodSelect.value = savedMood;
 	}
 
 	moodForm.addEventListener("submit", function (event) {
-		// Stops the page from reloading
+		//MA - Without this the page reloads
 		event.preventDefault();
 
-		// Nothing chosen = show error
+		//MA - If nothing was picked
 		if (moodSelect.value === "") {
 			moodSelect.classList.add("is-invalid");
 			moodResult.classList.add("d-none");
 			return;
 		}
 
-		// Removes the error
 		moodSelect.classList.remove("is-invalid");
 
-		// INNOVATION: saves the mood
 		localStorage.setItem("MA_mood", moodSelect.value);
 
-		// Shows a tip for each mood
+		//MA - Different tip for each mood
+		
 		if (moodSelect.value === "great") {
 			moodResult.textContent = "Great to hear! Keep active with hobbies and activities you like.";
 		} else if (moodSelect.value === "okay") {
@@ -88,7 +83,6 @@ if (moodForm) {
 			moodResult.textContent = "Speak freely about how you feel. Talk with someone you can trust.";
 		}
 
-		// Shows the tip
 		moodResult.classList.remove("d-none");
 	});
 }

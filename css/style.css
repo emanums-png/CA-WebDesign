@@ -114,9 +114,10 @@ footer a {
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
-/* MA - Images and cards (sleep.html and mentalHealth.html) */
+/* MA - Images, Cards, List Box and Headings (sleep.html and mentalHealth.html) */
 
-/* Same shadow for all MA images and cards */
+/* MA - Same shadow for all MA images and cards */
+
 .MA_banner,
 .MA_mainImage,
 .MA_listImage,
@@ -124,7 +125,8 @@ footer a {
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
-/* Same style for all MA images */
+/* MA - rounded corners and no stretching */
+
 .MA_banner,
 .MA_mainImage,
 .MA_listImage {
@@ -132,7 +134,8 @@ footer a {
 	border-radius: 15px;
 }
 
-/* Different height for each image */
+/* MA - Different height for each image */
+
 .MA_banner {
 	height: 400px;
 }
@@ -173,12 +176,7 @@ footer a {
 	justify-content: space-evenly;
 }
 
-/* Smaller title for dropdown menu*/
-@media (max-width: 575.98px) {
-	.title {
-		font-size: 1.5rem;
-	}
-}
+/* CF - Images and Card */
 
 .CF_images{
 	border-radius: 15px;
@@ -225,15 +223,23 @@ footer a {
   margin: 0;
 }
 
+/* Medias */
+
 @media (max-width: 768px) {
   .banner-box { padding: 12px 16px;
   	font-size: 1.5rem;
   	font-size: 0.95rem;
   }
 }
-/* MA - Phone menu for all pages: Topics dropdown floats over the page */
+
 @media (max-width: 991.98px) {
 	.navbar-nav .dropdown-menu {
 		position: absolute;
+	}
+}
+
+@media (max-width: 575.98px) {
+	.title {
+		font-size: 1.5rem;
 	}
 }
