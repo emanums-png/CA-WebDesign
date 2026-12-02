@@ -21,17 +21,16 @@ if (didYouKnowButton) {
 }
 
 //MA - Warning for external links (sleep and mentalHealth)
-// MA - Only on my pages
 if (document.querySelector(".MA_title")) {
 	const pageLinks = document.querySelectorAll("main a");
 
 	pageLinks.forEach(function (link) {
-		//MA - If the link is from another site
+		//If the link is from another site
 		if (link.hostname !== window.location.hostname) {
-			//MA - For security in the new tab
+			//For security in the new tab
 			link.setAttribute("rel", "noopener noreferrer");
 
-			//MA - Asks before leaving
+			//Asks before leaving
 			link.addEventListener("click", function (event) {
 				if (!confirm('You will be redirected to an external website. Do you want to continue?')) {
 					event.preventDefault();
@@ -41,26 +40,24 @@ if (document.querySelector(".MA_title")) {
 	});
 }
 
-//MA - Mood Check form (mentalHealth)
-
+// MA - Mood Check form (mentalHealth)
 const moodForm = document.getElementById("MA_moodForm");
 const moodSelect = document.getElementById("MA_moodSelect");
 const moodResult = document.getElementById("MA_moodResult");
 
-//MA - So it doesn't give an error on sleep page
+//So it doesn't give an error on sleep page
 if (moodForm) {
-
-	//MA - localStorage remembers the last mood
+	//localStorage remembers the last mood
 	const savedMood = localStorage.getItem("MA_mood");
 	if (savedMood) {
 		moodSelect.value = savedMood;
 	}
 
 	moodForm.addEventListener("submit", function (event) {
-		//MA - Without this the page reloads
+		//Without this the page reloads
 		event.preventDefault();
 
-		//MA - If nothing was picked
+		//If nothing was picked
 		if (moodSelect.value === "") {
 			moodSelect.classList.add("is-invalid");
 			moodResult.classList.add("d-none");
@@ -71,8 +68,7 @@ if (moodForm) {
 
 		localStorage.setItem("MA_mood", moodSelect.value);
 
-		//MA - Different tip for each mood
-		
+		//Different tip for each mood
 		if (moodSelect.value === "great") {
 			moodResult.textContent = "Great to hear! Keep active with hobbies and activities you like.";
 		} else if (moodSelect.value === "okay") {
