@@ -27,13 +27,13 @@
 						<span class="navbar-toggler-icon"></span>
 					</button>
 					<div class="collapse navbar-collapse" id="navbarSupportedContent">
-						<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+						<ul class="navbar-nav flex-row ms-auto mb-2 mb-lg-0">
 							<li class="nav-item">
 								<a class="btn btn-outline-secondary me-2" href="index.html">Home</a>
 							</li>
 							<li class="nav-item dropdown">
 								<a class="nav-link dropdown-toggle" id="topics" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Topics </a>
-								<ul class="dropdown-menu dropdown-menu-end">
+								<ul class="dropdown-menu dropdown-menu-lg-end">
 									<li><a class="dropdown-item" href="screenTime.html">Screen Time & Well-being</a></li>
 									<li><a class="dropdown-item" href="activity.html">Physical Activity</a></li>
 									<li><a class="dropdown-item" href="healthSystem.html">Access to Health System</a></li>
@@ -65,52 +65,59 @@
 		</div>
 			
 		<!-- big text box -->
-		<div class="border-top my-4 pt-4">
+		<div class="section border-top">
 			<div class="container">
-				<div class="border p-3">
-					<h4>Nutrition as a vital health pillar and daily vitality</h4>
-					<p>Conscious nutrition is essential to keep physical energy and a balanced, clear mind. In the context of promoting good health and well-being, nourishing your body is not only about following strict diets, but about making the right choices every day that fill the body with all the fuel it needs to keep working well. Understanding how this fuel, called nutrients, works on our body allows us to optimize daily disposition, to strengthen the immunologic system and to keep a healthier routine in the long term.</p>
-				</div>
+				<h4>Nutrition as a vital health pillar and daily vitality</h4>
+				<p>Conscious nutrition is essential to keep physical energy and a balanced, clear mind. In the context of promoting good health and well-being, nourishing your body is not only about following strict diets, but about making the right choices every day that fill the body with all the fuel it needs to keep working well. Understanding how this fuel, called nutrients, works on our body allows us to optimize daily disposition, to strengthen the immunologic system and to keep a healthier routine in the long term.</p>
 			</div>
-		
-			<!-- two small text boxes -->
-			<div class="container my-4">
-				<div class="row">
-					<div class="col-md-6 mb-3">
-						<div class="border p-3 h-100">
-							<h5>Macronutrients and their varieties</h5>
-							<p class="mb-0">Keeping the equilibrium between carbohydrates, proteins and fat guarantees energy and reduces fatigue peaks, keeping you satisfied for more time.</p>
+		</div>
+	
+		<!-- two small text boxes -->
+		<div class="section section-pale">
+			<div class="container">
+				<div class="row g-4">
+					<div class="col-md-6">
+						<div class="card h-100">
+							<div class="card-body">
+								<h5 class="card-title">Macronutrients and their varieties</h5>
+								<p class="card-text">Keeping the equilibrium between carbohydrates, proteins and fat guarantees energy and reduces fatigue peaks, keeping you satisfied for more time.</p>
+							</div>
 						</div>
 					</div>
-					<div class="col-md-6 mb-3">
-						<div class="border p-3 h-100">
-							<h5>Hydration</h5>
-							<p class="mb-0">Water is fundamental for a healthy body and is responsible for transporting nutrients and minerals in the body. Even a light dehidration can affect focus, memory and effectiveness. </p>
+					<div class="col-md-6">
+						<div class="card h-100">
+							<div class="card-body">
+								<h5 class="card-title">Hydration</h5>
+								<p class="card-text">Water is fundamental for a healthy body and is responsible for transporting nutrients and minerals in the body. Even a light dehydration can affect focus, memory and effectiveness.</p>
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
 		</div>
+
 		<!-- image (left) + 2 text boxes (right) -->
-		<div class="border-top my-4 pt-4">
+		<div class="section">
 			<div class="container">
-				<div class="row">
-					<div class="col-md-6">
-						<div class="bg text-center p-5">
-							<img src="images/CF_images/webp/CF_meal.webp"  alt="IMG" width="1200" height="1600" class="img-fluid w-100 CF_images">
-						</div>
+				<h3>How to Nourish Your Body</h3>
+				<div class="row g-4">
+					<div class="col-md-6 position-relative" style="min-height: 300px;">
+						<img src="images/CF_images/webp/CF_meal.webp" alt="Omelette with vegetables and feta cheese on a plate" width="1200" height="1600" class="CF_images position-absolute top-0 start-0 w-100 h-100 object-fit-cover" style="max-height: none;">
 					</div>
 					<div class="col-md-6">
-						<h5>How to Nourish Your Body</h5><br>
-						<h5>Meal Prep</h5>
-						<div class="border p-3 mb-3">
-							<p class="mb-0">To organize when and what to cook previously is one of the best ways to keep healthy habits. Planning a week's nourishment avoids impulsive consumption of ultra-processed food and helps with time and money management. </p><br>
-							<a href="https://www.healthline.com/nutrition/how-to-meal-prep" class="btn btn-outline-dark btn-sm external-link" target="_blank">How To Meal Prep</a>
+						<div class="card mb-3">
+							<div class="card-body">
+								<h5 class="card-title">Meal Prep</h5>
+								<p class="card-text">To organize when and what to cook previously is one of the best ways to keep healthy habits. Planning a week's nourishment avoids impulsive consumption of ultra-processed food and helps with time and money management.</p>
+								<a href="https://www.healthline.com/nutrition/how-to-meal-prep" class="btn btn-outline-dark btn-sm external-link" target="_blank">How To Meal Prep</a>
+							</div>
 						</div>
-						<div class="border p-3 ">
-							<h5>Day-to-Day Sustainable Changes</h5>
-							<p class="mb-0">Long-term transformation starts with small consistent changes: adding vegetables and color to meals, avoiding fast food, and drinking 1.5L to 2.5L of water every day are simple habits that improve quality of life.</p><br>
-							<a href="https://www2.hse.ie/living-well/healthy-eating/how-to-eat-well/" class="btn btn-outline-dark btn-sm external-link" target="_blank">More How To Eat Well Tips</a>
+						<div class="card">
+							<div class="card-body">
+								<h5 class="card-title">Day-to-Day Sustainable Changes</h5>
+								<p class="card-text">Long-term transformation starts with small consistent changes: adding vegetables and color to meals, avoiding fast food, and drinking 1.5L to 2.5L of water every day are simple habits that improve quality of life.</p>
+								<a href="https://www2.hse.ie/living-well/healthy-eating/how-to-eat-well/" class="btn btn-outline-dark btn-sm external-link" target="_blank">More How To Eat Well Tips</a>
+							</div>
 						</div>
 					</div>
 				</div>

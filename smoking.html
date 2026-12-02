@@ -27,13 +27,13 @@
 						<span class="navbar-toggler-icon"></span>
 					</button>
 					<div class="collapse navbar-collapse" id="navbarSupportedContent">
-						<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+						<ul class="navbar-nav flex-row ms-auto mb-2 mb-lg-0">
 							<li class="nav-item">
 								<a class="btn btn-outline-secondary me-2" href="index.html">Home</a>
 							</li>
 							<li class="nav-item dropdown">
 								<a class="nav-link dropdown-toggle" id="topics" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Topics </a>
-								<ul class="dropdown-menu dropdown-menu-end">
+								<ul class="dropdown-menu dropdown-menu-lg-end">
 									<li><a class="dropdown-item" href="screenTime.html">Screen Time & Well-being</a></li>
 									<li><a class="dropdown-item" href="activity.html">Physical Activity</a></li>
 									<li><a class="dropdown-item" href="healthSystem.html">Access to Health System</a></li>
@@ -65,14 +65,14 @@
 		</div>
 		
 		<!-- introduction content : text(left) + image (right) -->
-		<div class="border-top my-4 pt-4">
-			<div class="container ">
-				<div class="row">
+		<div class="section border-top">
+			<div class="container">
+				<div class="row align-items-start">
 					<div class="col-md-6">
 						<h3>The reality of Smoking & Vaping</h3>
 						<p>In daily routine, in the face of work pressures and personal life, the consumption of traditional cigarettes and electronic devices ( Vapes ) are frequently used as a quick way to relieve stress or to have a routine break. However, according to <a href="https://www.un.org/sustainabledevelopment/health/" class="external-link"> United Nations Sustainable Development Goal 3 (SDG 3)</a>, it is essential to evaluate the real impact of these choices on your body and mind. Although e-cigarettes are frequently sold as innocuous alternatives, the continuous exposure to nicotine and other chemical compounds affects physical conditions, pulmonary capacity and mental health. Understanding how this habit works is the first step to assume control of your health and adopt a fuller lifestyle.</p>
 					</div>
-					<div class="col-md-6 text-center p-5">
+					<div class="col-md-6">
 						<img src="images/CF_images/webp/CF_vapeCig.webp" alt="INTRO IMG" width="1066" height="1600" class="img-fluid w-100 CF_images">
 					</div>
 				</div>
@@ -80,9 +80,9 @@
 		</div>
 		
 		<!-- 3 cards -->
-		<div class="border-top my-4 pt-4">
+		<div class="section section-pale">
 			<div class="container">
-				<h3>The inoffensiveness myth</h3> <br>
+				<h3>The inoffensiveness myth</h3>
 				<div class="row">
 					<div class="col-md-4">
 						<div class="card h-100">
@@ -111,136 +111,139 @@
 				</div>
 			</div>
 		</div>
-		<br>
-		<div class="border-top my-4 pt-4"></div><br>
+		
 		
 		<!-- second content : text(right) + image (left) -->
-		<div class="container my-4">
-			<div class="row">
-				<div class="col-md-6 text-center p-5">
-				<img src="images/CF_images/webp/CF_noSmoke.webp" alt="IMG"  width="1066" height="1600" class="img-fluid w-100 CF_images">
-				</div>
-				<div class="col-md-6">
-					<h3>Health Transformation and Tips for Quitting Smoking </h3>
-					<p>Opting for quitting smoking brings immediate benefits to your body and mind. A few weeks after quitting, pulmonary capacity, sleep quality and daily energy levels increase. To start this process, it is necessary to identify what triggers you to smoke in your daily routine and replace this habit with healthier options, such as exercising, meditating and drinking water constantly. Remember: This process is difficult, takes time and effort, and doesn't need to be undertaken in isolation; seeking help from family members, friends or public/private health services makes the journey lighter. </p>
+		<div class="section">	
+			<div class="container">
+				<div class="row align-items-start">
+					<div class="col-md-6">
+					<img src="images/CF_images/webp/CF_noSmoke.webp" alt="IMG"  width="1066" height="1600" class="img-fluid w-100 CF_images">
+					</div>
+					<div class="col-md-6">
+						<h3>Health Transformation and Tips for Quitting Smoking </h3>
+						<p>Opting for quitting smoking brings immediate benefits to your body and mind. A few weeks after quitting, pulmonary capacity, sleep quality and daily energy levels increase. To start this process, it is necessary to identify what triggers you to smoke in your daily routine and replace this habit with healthier options, such as exercising, meditating and drinking water constantly. Remember: This process is difficult, takes time and effort, and doesn't need to be undertaken in isolation; seeking help from family members, friends or public/private health services makes the journey lighter. </p>
+					</div>
 				</div>
 			</div>
-		</div>
+		</div>	
 		
 		<!-- responsive quiz -->
-		<div class="container my-4 border-top pt-4">
-			<h3>Quiz</h3>
-			<h6>Time to test your knowledge!</h6>
+		<div class="section border-top">
+			<div class="container">
+				<h3>Quiz</h3>
+				<h6>Time to test your knowledge!</h6>
 
-			<form id="quiz" class="border p-3">
+				<form id="quiz" class="p-3">
 
-        <!-- progress bar -->
-        <div class="d-flex justify-content-between small mb-1">
-            <span id="questionCounter">Question 1 of 3</span>
-            <span id="progressText">0%</span>
-        </div>
-        <div class="progress mb-4" role="progressbar" aria-label="Quiz progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-            <div id="progressBar" class="progress-bar bg-dark" style="width: 0%"></div>
-        </div>
+					<!-- progress bar -->
+					<div class="d-flex justify-content-between small mb-1">
+						<span id="questionCounter">Question 1 of 3</span>
+						<span id="progressText">0%</span>
+					</div>
+					<div class="progress mb-4" role="progressbar" aria-label="Quiz progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+						<div id="progressBar" class="progress-bar bg-dark" style="width: 0%"></div>
+					</div>
 
-        <!-- question 1 (correct answer: Option 2) -->
-        <div class="quiz-question">
-            <p class="fw-bold mb-2">1. What is one of the main myths related to the use of vapes?</p>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="q1" id="q1op1">
-                        <label class="form-check-label" for="q1op1">They increase your pulmonary capacity.</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="q1" id="q1op2" data-correct="true">
-                        <label class="form-check-label" for="q1op2">They are innocuous when compared to cigarettes or other chemical substances.</label>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="q1" id="q1op3">
-                        <label class="form-check-label" for="q1op3">They are not addictive and you can stop whenever you want.</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="q1" id="q1op4">
-                        <label class="form-check-label" for="q1op4">They replace the need for eating or drinking water because of their mineral composition.</label>
-                    </div>
-                </div>
-            </div>
-        </div>
+					<!-- question 1 (correct answer: Option 2) -->
+					<div class="quiz-question">
+						<p class="fw-bold mb-2">1. What is one of the main myths related to the use of vapes?</p>
+						<div class="row">
+							<div class="col-md-6">
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="q1" id="q1op1">
+									<label class="form-check-label" for="q1op1">They increase your pulmonary capacity.</label>
+								</div>
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="q1" id="q1op2" data-correct="true">
+									<label class="form-check-label" for="q1op2">They are innocuous when compared to cigarettes or other chemical substances.</label>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="q1" id="q1op3">
+									<label class="form-check-label" for="q1op3">They are not addictive and you can stop whenever you want.</label>
+								</div>
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="q1" id="q1op4">
+									<label class="form-check-label" for="q1op4">They replace the need for eating or drinking water because of their mineral composition.</label>
+								</div>
+							</div>
+						</div>
+					</div>
 
-        <!-- question 2 (correct answer: Option 3) -->
-        <div class="quiz-question d-none">
-            <p class="fw-bold mb-2">2. How does the consumption of nicotine affect mental health and daily routine?</p>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="q2" id="q2op1">
-                        <label class="form-check-label" for="q2op1">Provides permanent relief.</label>
-                    </div>
-				</div>
-				<div class="col-md-6">
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="q2" id="q2op2">
-                        <label class="form-check-label" for="q2op2">Eliminates accumulated stress permanently.</label>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="q2" id="q2op3" data-correct="true">
-                        <label class="form-check-label" for="q2op3">The relief feeling is only temporary and nicotine actually increases anxiety and stress levels.</label>
-                    </div>
-				</div>
-				<div class="col-md-6">
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="q2" id="q2op4">
-                        <label class="form-check-label" for="q2op4">Does not affect the body at all.</label>
-                    </div>
-                </div>
-            </div>
-        </div>
+					<!-- question 2 (correct answer: Option 3) -->
+					<div class="quiz-question d-none">
+						<p class="fw-bold mb-2">2. How does the consumption of nicotine affect mental health and daily routine?</p>
+						<div class="row">
+							<div class="col-md-6">
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="q2" id="q2op1">
+									<label class="form-check-label" for="q2op1">Provides permanent relief.</label>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="q2" id="q2op2">
+									<label class="form-check-label" for="q2op2">Eliminates accumulated stress permanently.</label>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="q2" id="q2op3" data-correct="true">
+									<label class="form-check-label" for="q2op3">The relief feeling is only temporary and nicotine actually increases anxiety and stress levels.</label>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="q2" id="q2op4">
+									<label class="form-check-label" for="q2op4">Does not affect the body at all.</label>
+								</div>
+							</div>
+						</div>
+					</div>
 
-        <!-- question 3 (correct answer: Option 4) -->
-        <div class="quiz-question d-none">
-            <p class="fw-bold mb-2">3. What immediate benefit is perceived a few hours after quitting smoking/vaping?</p>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="q3" id="q3op1">
-                        <label class="form-check-label" for="q3op1">Instant removal of all accumulated chemical substances.</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="q3" id="q3op2">
-                        <label class="form-check-label" for="q3op2">Increased muscles mass with no need for exercise.</label>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="q3" id="q3op3">
-                        <label class="form-check-label" for="q3op3">Vomiting and constant headaches.</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="q3" id="q3op4" data-correct="true">
-                        <label class="form-check-label" for="q3op4">Better blood flow and the start of pulmonary capacity recovery.</label>
-                    </div>
-                </div>
-            </div>
-        </div>
+					<!-- question 3 (correct answer: Option 4) -->
+					<div class="quiz-question d-none">
+						<p class="fw-bold mb-2">3. What immediate benefit is perceived a few hours after quitting smoking/vaping?</p>
+						<div class="row">
+							<div class="col-md-6">
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="q3" id="q3op1">
+									<label class="form-check-label" for="q3op1">Instant removal of all accumulated chemical substances.</label>
+								</div>
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="q3" id="q3op2">
+									<label class="form-check-label" for="q3op2">Increased muscles mass with no need for exercise.</label>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="q3" id="q3op3">
+									<label class="form-check-label" for="q3op3">Vomiting and constant headaches.</label>
+								</div>
+								<div class="form-check">
+									<input class="form-check-input" type="radio" name="q3" id="q3op4" data-correct="true">
+									<label class="form-check-label" for="q3op4">Better blood flow and the start of pulmonary capacity recovery.</label>
+								</div>
+							</div>
+						</div>
+					</div>
 
-        <!-- alert in case the user doenst select anything -->
-        <div id="warning" class="alert alert-warning py-2 mt-3 d-none">Please select an answer.</div>
+					<!-- alert in case the user doenst select anything -->
+					<div id="warning" class="alert alert-warning py-2 mt-3 d-none">Please select an answer.</div>
 
-        <!-- quiz result and try again button -->
-        <div id="result" class="alert alert-dark mt-3 d-none"></div>
+					<!-- quiz result and try again button -->
+					<div id="result" class="alert alert-dark mt-3 d-none"></div>
 
-        <div class="text-end mt-3">
-            <button type="button" id="actionBtn" class="btn btn-dark">Submit</button>
-            <button type="button" id="restartBtn" class="btn btn-outline-dark d-none">Try again</button>
-        </div>
-    </form>
-</div>
-						
+					<div class="text-end mt-3">
+						<button type="button" id="actionBtn" class="btn btn-dark">Submit</button>
+						<button type="button" id="restartBtn" class="btn btn-outline-dark d-none">Try again</button>
+					</div>
+				</form>
+			</div>
+		</div>	
+		
 		<!-- footer -->
 		<footer class="border-top">
 			<div class="container py-4">
