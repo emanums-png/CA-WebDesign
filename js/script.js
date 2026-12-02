@@ -12,7 +12,7 @@ const didYouKnowButton = document.getElementById("fact-btn");
 
 function showNextFact(){
 	currentFact++;
-	currentFact = currentFact % facts.length;
+	currentFact = currentFact % facts.length; //Modulo restart from the first question.
 	didYouKnowText.textContent = facts[currentFact];
 }
 
@@ -99,7 +99,8 @@ document.querySelectorAll('.external-link').forEach(function (link) {
 });
 
 //EM - Quiz, ScreenTime
-
+// INNOVATION: an array of objects.
+// Each object stores one question, its 3 options and the correct answer.
 const quizQuestions = [
 	{
 		question: "What is the 20-20-20 rule for your eyes?",
@@ -123,6 +124,9 @@ const quizQuestions = [
 
 let currentQuestion = 0;
 let quizScore = 0;
+
+// The button has 3 modes: Check answer, Next question and Restart quiz.
+// These two variables tell the code which mode it is in.
 let quizAnswered = false;
 let quizFinished = false;
 
@@ -133,6 +137,7 @@ const quizLabelC = document.getElementById("labelC");
 const quizButton = document.getElementById("check-btn");
 const quizFeedback = document.getElementById("quiz-feedback");
 
+// Shows the current question and its three options on the page
 function showQuestion() {
 	const current = quizQuestions[currentQuestion];
 	quizQuestion.textContent = current.question;
@@ -141,6 +146,8 @@ function showQuestion() {
 	quizLabelC.textContent = current.options[2];
 }
 
+// Check all the conditions in the answer, then call another function based on the answer's outcome,
+// such as restartQuiz or nextQuestion.
 function checkAnswer(){
 	if (quizFinished) {
 		restartQuiz();
@@ -172,6 +179,7 @@ function checkAnswer(){
 	quizButton.textContent = "Next question";
 }
 
+// Moves to the next question and track whether the quiz is finished.
 function nextQuestion() {
 	currentQuestion++;
 	if (currentQuestion === quizQuestions.length){
@@ -190,6 +198,7 @@ function nextQuestion() {
 	showQuestion();
 }
 
+//Resets all the variables and the button text to the start, then calls showQuestion.
 function restartQuiz() {
 	currentQuestion = 0;
 	quizScore = 0;
@@ -204,7 +213,7 @@ function restartQuiz() {
 	showQuestion();
 
 }
-
+//If the quiz exists on this page, shows the first question and calls checkAnswer when the button is clicked.
 if (quizButton){
 	showQuestion();
 	quizButton.addEventListener("click", checkAnswer);
