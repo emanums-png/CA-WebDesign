@@ -338,7 +338,7 @@ div.heading6 > img {
   margin: 0;
   padding: 24px 24px 20px 56px;
   background: #fff;
-  border-left: 6px solid var(--teal6);
+  border-left: 6px solid #287271;
   border-radius: 0 12px 12px 0;
   box-shadow: 0 6px 18px rgba(23, 50, 77, 0.12);
 }
@@ -350,7 +350,7 @@ div.heading6 > img {
   left: 14px;
   font-size: 4rem;
   line-height: 1;
-  color: var(--teal6);
+  color: #287271;
   opacity: 0.35;
 }
 
@@ -479,7 +479,7 @@ div.heading6 > img {
   left: 0;
   right: 0;
   height: 4px;
-  background: var(--teal7, #2f6f6b);   /* se a variável falhar, usa o verde direto */
+  background: #287271, #2f6f6b);   /* se a variável falhar, usa o verde direto */
   z-index: 2;                           /* fica acima da foto */
 }
 
@@ -536,4 +536,28 @@ div.heading6 > img {
 
 .btn8:hover,
 .btnR7:hover {
-  background: #424649
+  background: #424649,
+}
+
+/*TA - Contact page*/
+
+/*position of the header*/
+.heading0 {
+  max-width: 1140px;
+  margin: 75px;
+  padding: 0 16px;
+}
+
+/* tittle */
+.heading0 h2 {
+  color: #17324d;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+/* subtitle */
+.heading0 p {
+  color: #17324d;
+  font-size: 1.1rem;
+  margin: 0;
+}
