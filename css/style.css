@@ -261,6 +261,13 @@ footer a {
 
 /*Tawany Activity Page*/
 
+.section-divider6 {
+  border: 0;
+  border-top: 1px solid rgba(23, 50, 77, 0.16);
+  margin: 32px auto;
+  max-width: 1140px;
+}
+
 div.heading6 {
   position: relative;
   margin-top: 32px;
@@ -278,7 +285,7 @@ div.heading6 > img {
 
 .banner-box {
   position: absolute;
-  bottom: 28px;              /* distância da base da foto */
+  bottom: 28px;              
   left: 44px;
   max-width: 520px;
   padding: 24px 32px;
@@ -288,13 +295,13 @@ div.heading6 > img {
 }
 
 .banner-box h2 {
-  color: var(--navy6);
+  color: #17324d;
   font-weight: 800;
   margin-bottom: 8px;
 }
 
 .banner-box p {
-  color: var(--navy6);
+  color: #17324d;
   margin: 0;
 }
 
@@ -310,7 +317,7 @@ div.heading6 > img {
 }
 
 .main-content6 h3 {
-  color: var(--navy6);
+  color: #17324d;
   font-weight: 800;
   margin-bottom: 16px;
 }
@@ -354,7 +361,7 @@ div.heading6 > img {
   font-style: italic;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--navy6);
+  color: #17324d;
   margin-bottom: 12px;
 }
 
