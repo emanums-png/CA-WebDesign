@@ -1,3 +1,5 @@
+
+
 //EM - Did you know, index.html
 
 // Object, stores the list of content.
@@ -94,6 +96,32 @@ document.querySelectorAll('.external-link').forEach(function (link) {
     }
   });
 });
+
+//TA - Alert boxes when opening a external link
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  // For all anchor tags
+  const myLinks = document.querySelectorAll('.main-content6 a, .container6 a');
+
+  console.log('Links found:', myLinks.length);
+
+  // Each time a link is found
+  myLinks.forEach(function (link) {
+
+    // For all external links
+    const isExternal = link.hostname !== window.location.hostname;
+
+    // Ignores our own links
+    if (!isExternal) return;
+
+    // Display the alert
+    link.addEventListener('click', function () {
+      alert('You are leaving this website and going to: ' + link.hostname);
+    });
+  });
+});
+
 
 //EM - Quiz, ScreenTime
 // INNOVATION: an array of objects.
@@ -216,7 +244,6 @@ if (quizButton){
 	quizButton.addEventListener("click", checkAnswer);
 }
 
-
 //CF - responsive quiz
 
 if(document.getElementById("actionBtn")){
@@ -297,3 +324,4 @@ if(document.getElementById("actionBtn")){
 
   restartBtn.addEventListener('click', () => location.reload());
 }
+
