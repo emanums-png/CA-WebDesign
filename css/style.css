@@ -179,26 +179,28 @@ footer a {
 	justify-content: space-evenly;
 }
 
-/* CF - Images and Cards */
+/* Caique Frediani - Images and cards */
 
 .CF_images{
 	border-radius: 15px;
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 	max-height: 380px;
-	object-fit: cover;
+	object-fit: cover; /*object-fit: cut the image without deforming */
 }
 
+/* Caique Frediani - When mouse on cards, they move 4px up */
 .card:hover { 
 	transform: translateY(-4px); 
 }
 
+/* Caique Frediani - Cards styling */
 .card{
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 	border-top: 4px solid #287271; 
-	transition: transform .2s;
+	transition: transform .2s; /* hover animation (0.2s)*/
 }
 
-/*CF - Correction to titles fit on the banner images exactly as my wireframes (food.html and smoking.html)*/
+/*Caique Frediani - Correction to titles fit on the banner images exactly as my wireframes (food.html and smoking.html)*/
 
 .CF_banner {
 	position: relative;
@@ -206,26 +208,31 @@ footer a {
 	width: 100%;
 }
 
+/* Caique Frediani - Banner image*/
 .CF_banner .CF_images {
 	display: block;   
 	width: 100%;
 	height: auto;
-	aspect-ratio: 21 / 9;
+	aspect-ratio: 21 / 9; /* Caique Frediani - Changes banner image proportion to 21:9*/
 	max-height: 420px;
 	object-fit: cover;
 }
 
+/* Caique Frediani - Box with title on the left bottom of banner image*/
 .CF_banner_label {
 	position: absolute;
 	bottom: 1rem;     
 	left: 1rem;       
 }
 
+/* Caique Frediani - Space beetween sections with !important to overlay Bootstrap rules*/
 .section { 
 	padding: 3rem 0 !important; 
 	padding-top: 3rem !important;
 	padding-bottom: 3.5rem !important;
 }
+
+/* Caique Frediani - Light green section with borders */
 .section-pale {   
 	background-color: #D6E5E3 !important;
 	border-top: 2px solid #287271;
@@ -233,31 +240,29 @@ footer a {
 	padding-top: 2rem !important;
 	padding-bottom: 3rem !important;
   }
-  
+
+/* Caique Frediani - Space below h3s to better design*/
 .section h3 {
 	margin-bottom: 1.25rem;
 }
 
-.section-beige { 
-	background-color: #E8DCC8 !important;
- }
- 
- /*CF - quiz styling*/
- 
+ /*Caique Frediani - quiz styling*/
+
+/* Caique Frediani - quiz box */
 #quiz {
 	background-color: #fff;
 	border: 0 !important;
 	border: 2px solid #287271 !important;
 	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
-.progress-bar { 
-	
-}
 
+
+/* Caique Frediani - radio green color when marked */
 .form-check-input:checked { 
 	background-color: #287271; 
 	border-color: #287271;
 }
+
 
 /*TA - Activity Page*/
 
@@ -479,7 +484,7 @@ div.heading6 > img {
   left: 0;
   right: 0;
   height: 4px;
-  background: #287271, #2f6f6b);   /* se a variável falhar, usa o verde direto */
+  background: #287271, #2f6f6b;   /* se a variável falhar, usa o verde direto */
   z-index: 2;                           /* fica acima da foto */
 }
 
@@ -536,7 +541,7 @@ div.heading6 > img {
 
 .btn8:hover,
 .btnR7:hover {
-  background: #424649,
+  background: #424649;
 }
 
 /*TA - Contact page*/
