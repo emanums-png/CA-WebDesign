@@ -1,5 +1,3 @@
-
-
 //EM - Did you know, index.html
 
 // Object, stores the list of content.
@@ -239,14 +237,14 @@ function restartQuiz() {
 
 }
 //If the quiz exists on this page, shows the first question and calls checkAnswer when the button is clicked.
-if (quizButton){
+if (quizButton && quizQuestion){
 	showQuestion();
 	quizButton.addEventListener("click", checkAnswer);
 }
 
 //CF - responsive quiz
 
-if(document.getElementById("actionBtn")){
+if (document.getElementById("actionBtn") && !document.querySelector(".quiz6")) {
 	
   const questions   = document.querySelectorAll('.quiz-question');
   const actionBtn   = document.getElementById('actionBtn');
@@ -324,4 +322,87 @@ if(document.getElementById("actionBtn")){
 
   restartBtn.addEventListener('click', () => location.reload());
 }
+
+// TA - Quiz for Activity page
+document.addEventListener("DOMContentLoaded", () => {
+  const quiz = document.querySelector(".quiz6");
+  if (!quiz) return;
+
+  const questions  = quiz.querySelectorAll(".quiz-question");
+  const actionBtn  = quiz.querySelector("#actionBtn");
+  const restartBtn = quiz.querySelector("#restartBtn");
+  const warning    = quiz.querySelector("#warning");
+  const feedback   = quiz.querySelector("#quiz-feedback");
+  const result     = quiz.querySelector("#result");
+  const counter    = quiz.querySelector("#questionCounter");
+
+  if (!actionBtn || questions.length === 0) return;
+
+  const total = questions.length;
+  let current  = 0;
+  let score    = 0;
+  let answered = false;
+
+  actionBtn.addEventListener("click", (event) => {
+    event.stopImmediatePropagation();
+
+    const question = questions[current];
+
+    // 1) Verify answer
+    if (!answered) {
+      const selected = question.querySelector("input:checked");
+
+      if (!selected) {
+        if (warning) warning.classList.remove("d-none");
+        if (feedback) feedback.textContent = "Please choose an answer.";
+        return;
+      }
+
+      if (warning) warning.classList.add("d-none");
+
+      const correct = question.querySelector('input[data-correct="true"]');
+
+      if (selected === correct) {
+        score++;
+        if (feedback) feedback.textContent = "Correct!";
+      } else {
+        if (feedback) feedback.textContent = "Not quite.";
+      }
+
+      // Block the other options
+      question.querySelectorAll("input").forEach((input) => {
+        input.disabled = true;
+      });
+
+      answered = true;
+      actionBtn.textContent = current === total - 1 ? "Finish" : "Next";
+      return;
+    }
+
+    // 2) Clear feedback and move to next question or end of the quiz
+    if (feedback) feedback.textContent = "";
+
+    if (current < total - 1) {
+      question.classList.add("d-none");
+      current++;
+      questions[current].classList.remove("d-none");
+      if (counter) counter.textContent = `Question ${current + 1} of ${total}`;
+      answered = false;
+      actionBtn.textContent = "Submit";
+    } else {
+      question.classList.add("d-none");
+      if (result) {
+        result.textContent = `You got ${score} out of ${total} questions right!`;
+        result.classList.remove("d-none");
+      }
+      if (counter) counter.textContent = "Quiz finished";
+      actionBtn.classList.add("d-none");
+      if (restartBtn) restartBtn.classList.remove("d-none");
+    }
+  });
+
+  if (restartBtn) {
+    restartBtn.addEventListener("click", () => location.reload());
+  }
+});
 

@@ -141,37 +141,73 @@
 
 			<!-- Quiz (JavaScript will check the answer and write in #quiz-feedback) -->
 			<section class="container py-5 border-top quiz6">
-				<h2 class="mb-4 heading6">Test your knowledge</h2>
+				<h2 class="mb-3 heading6">Test your knowledge</h2>
 
-				<div class="row">
-					<div class="col-lg-8">
-						<div class="card card6">
-							<div class="card-body">
-								<p id="quiz-question" class="fw-bold question6">Question 1 of 3</p>
+				<div class="card card6">
+					<div class="card-body">
 
-								<div class="form-check option6">
-									<input class="form-check-input" type="radio" name="answer" id="optionA" value="a">
-									<label class="form-check-label" for="optionA">Answer option A</label>
-								</div>
-								<div class="form-check option6">
-									<input class="form-check-input" type="radio" name="answer" id="optionB" value="b">
-									<label class="form-check-label" for="optionB">Answer option B</label>
-								</div>
-								<div class="form-check mb-3 option6">
-									<input class="form-check-input" type="radio" name="answer" id="optionC" value="c">
-									<label class="form-check-label" for="optionC">Answer option C</label>
-								</div>
+						<p id="questionCounter" class="fw-bold">Question 1 of 3</p>
 
-								<div class="row g-3 align-items-center">
-									<div class="col-md-auto">
-										<button type="button" id="check-btn" class="btn btn-dark w-100 btn6">Check answer</button>
-									</div>
-									<div class="col-md">
-										<p id="quiz-feedback" class="border p-2 mb-0 feedback6">Feedback message</p>
-									</div>
-								</div>
+						<!-- Question 1: -->
+						<div class="quiz-question">
+							<p class="fw-bold">How many minutes of moderate activity per week are recommended for adults aged 18 to 64?</p>
+							<div class="form-check">
+								<input class="form-check-input" type="radio" name="q1" id="q1a">
+								<label class="form-check-label" for="q1a">30 to 60 minutes</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="radio" name="q1" id="q1b" data-correct="true">
+								<label class="form-check-label" for="q1b">150 to 300 minutes</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="radio" name="q1" id="q1c">
+								<label class="form-check-label" for="q1c">More than 600 minutes</label>
 							</div>
 						</div>
+
+						<!-- Question 2: -->
+						<div class="quiz-question d-none">
+							<p class="fw-bold">What share of yearly global deaths has been attributed to physical inactivity?</p>
+							<div class="form-check">
+								<input class="form-check-input" type="radio" name="q2" id="q2a">
+								<label class="form-check-label" for="q2a">2.7%</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="radio" name="q2" id="q2b">
+								<label class="form-check-label" for="q2b">17.2%</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="radio" name="q2" id="q2c" data-correct="true">
+								<label class="form-check-label" for="q2c">7.2%</label>
+							</div>
+						</div>
+
+						<!-- Question 3: -->
+						<div class="quiz-question d-none">
+							<p class="fw-bold">Why does muscle mass matter during serious illness?</p>
+							<div class="form-check">
+								<input class="form-check-input" type="radio" name="q3" id="q3a" data-correct="true">
+								<label class="form-check-label" for="q3a">It is the body's main store of protein and amino acids</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="radio" name="q3" id="q3b">
+								<label class="form-check-label" for="q3b">It removes the need for medical care</label>
+							</div>
+							<div class="form-check">
+								<input class="form-check-input" type="radio" name="q3" id="q3c">
+								<label class="form-check-label" for="q3c">It only matters for athletes</label>
+							</div>
+						</div>
+
+						<p id="quiz-feedback" class="fw-semibold mt-3 mb-0"></p>
+						<p id="warning" class="text-danger mt-3 mb-0 d-none">Please select an answer.</p>
+						<p id="result" class="fw-bold fs-5 mt-3 mb-0 d-none"></p>
+
+						<div class="mt-3">
+							<button type="button" id="actionBtn" class="btn btn-dark btn6">Submit</button>
+							<button type="button" id="restartBtn" class="btn btn-dark btn6 d-none">Restart</button>
+						</div>
+
 					</div>
 				</div>
 			</section>
