@@ -93,7 +93,7 @@ footer {
 }
 
 footer a {
-  text-decoration: none;
+  color:white;
   background-color: #17324d;
 }
 
@@ -425,15 +425,10 @@ div.heading6 > img {
 
 /* TA - Health System Page */
 
-.section-divider6 {
-  width: 100%;
-  height: 1px;
-  background-color: rgba(23, 50, 77, 0.35);
-  margin: 56px 0;
-}
-
 .pageTitle7 {
-  margin: 32px 0 16px;
+  margin: 80px;
+  margin-top: 32px;
+  margin-bottom: 16px;
 }
 
 .pageTitle7 h2 {
@@ -471,20 +466,25 @@ div.heading6 > img {
   line-height: 1.7;
 }
 
-.section7b .card.cardR7 {
-  overflow: hidden;
-  margin-bottom: 1rem !important;
-  background: #fff;
-  border: 0;
-  border-top: 4px solid var(--teal7);            
-  border-radius: 12px;
-  box-shadow: 0 6px 16px rgba(23, 50, 77, 0.12); 
-  transition: transform 0.25s, box-shadow 0.25s;
+.section7b .cardR7 {
+  position: relative;
+  border: 0 !important;
+  box-shadow: 0 6px 16px rgba(23, 50, 77, 0.12) !important;
 }
 
-.section7b .card.cardR7:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(23, 50, 77, 0.22);
+.section7b .cardR7::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--teal7, #2f6f6b);   /* se a variável falhar, usa o verde direto */
+  z-index: 2;                           /* fica acima da foto */
+}
+
+.section7b .cardR7:hover {
+  box-shadow: 0 16px 32px rgba(23, 50, 77, 0.22) !important;
 }
 
 .cardR7 .col-md-5 {
