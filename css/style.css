@@ -262,10 +262,10 @@ footer a {
 /*Tawany Activity Page*/
 
 .section-divider6 {
-  border: 0;
-  border-top: 1px solid rgba(23, 50, 77, 0.16);
-  margin: 32px auto;
-  max-width: 1140px;
+  width: 100%;
+  height: 1px;
+  background-color: rgba(23, 50, 77, 0.35);
+  margin: 48px 0;
 }
 
 div.heading6 {
