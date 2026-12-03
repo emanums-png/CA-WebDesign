@@ -95,12 +95,12 @@ document.querySelectorAll('.external-link').forEach(function (link) {
   });
 });
 
-//TA - Alert boxes when opening a external link
+//Tawany Araujo - Alert boxes when opening an external link - Activity page and Health System
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  // For all anchor tags
-  const myLinks = document.querySelectorAll('.main-content6 a, .container6 a');
+  // For all anchor tags (Activity + Health System pages)
+  const myLinks = document.querySelectorAll('.main-content6 a, .container6 a, .main-content7 a, .section7 a, .finder8 a, .section7b a');
 
   console.log('Links found:', myLinks.length);
 
@@ -323,7 +323,7 @@ if (document.getElementById("actionBtn") && !document.querySelector(".quiz6")) {
   restartBtn.addEventListener('click', () => location.reload());
 }
 
-// TA - Quiz for Activity page
+// Tawany Araujo - Quiz for Activity page
 document.addEventListener("DOMContentLoaded", () => {
   const quiz = document.querySelector(".quiz6");
   if (!quiz) return;
