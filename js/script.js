@@ -21,7 +21,7 @@ if (didYouKnowButton) {
 	didYouKnowButton.addEventListener("click", showNextFact);
 }
 
-//MA - Warning for external links (sleep and mentalHealth)
+// Matheus Andrioti - Warning for external links (sleep and mentalHealth)
 if (document.querySelector(".MA_title")) {
 	const pageLinks = document.querySelectorAll("main a");
 
@@ -41,7 +41,7 @@ if (document.querySelector(".MA_title")) {
 	});
 }
 
-//MA - Mood Check form (mentalHealth)
+// Matheus Andrioti - Mood Check form (mentalHealth)
 const moodForm = document.getElementById("MA_moodForm");
 const moodSelect = document.getElementById("MA_moodSelect");
 const moodResult = document.getElementById("MA_moodResult");

@@ -122,9 +122,9 @@ footer a {
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
-/* MA - Images, Cards, List Box and Headings (sleep.html and mentalHealth.html) */
+/* Matheus Andrioti - Images, Cards, List Box and Headings (sleep.html and mentalHealth.html) */
 
-/* MA - Same shadow for all MA images and cards */
+/* Matheus Andrioti - Same shadow for all MA images and cards */
 .MA_banner,
 .MA_mainImage,
 .MA_listImage,
@@ -132,7 +132,7 @@ footer a {
 	box-shadow: 0 12px 12px rgba(23, 50, 77, 0.40);
 }
 
-/* MA - Rounded corners and no stretching */
+/* Matheus Andrioti - Rounded corners and no stretching */
 .MA_banner,
 .MA_mainImage,
 .MA_listImage {
@@ -140,7 +140,7 @@ footer a {
 	border-radius: 15px;
 }
 
-/* MA - Different height for each image */
+/* Matheus Andrioti - Different height for each image */
 .MA_banner {
 	height: 400px;
 }
@@ -153,7 +153,7 @@ footer a {
 	height: 450px;
 }
 
-/* MA - Headings (sleep.html and mentalHealth.html) */
+/* Matheus Andrioti - Headings (sleep.html and mentalHealth.html) */
 .MA_title,
 .MA_subtitle {
 	color: #17324d;
@@ -166,7 +166,7 @@ footer a {
 	font-weight: 600;
 }
 
-/* MA - List box (sleep.html and mentalHealth.html) */
+/* Matheus Andrioti - List box (sleep.html and mentalHealth.html) */
 .MA_listBody {
 	display: flex;
 	flex-direction: column;
@@ -177,6 +177,20 @@ footer a {
 	display: flex;
 	flex-direction: column;
 	justify-content: space-evenly;
+}
+
+/* Topics menu on top of the page */
+@media (max-width: 991.98px) {
+	.navbar-nav .dropdown-menu {
+		position: absolute;
+	}
+}
+
+/*Smaller title on phone */
+@media (max-width: 575.98px) {
+	.title {
+		font-size: 1.5rem;
+	}
 }
 
 /* Caique Frediani - Images and cards */
@@ -565,18 +579,4 @@ div.heading6 > img {
   color: #17324d;
   font-size: 1.1rem;
   margin: 0;
-}
-
-/* MA - Topics menu on top of the page */
-@media (max-width: 991.98px) {
-	.navbar-nav .dropdown-menu {
-		position: absolute;
-	}
-}
-
-/* MA - Smaller title on phone */
-@media (max-width: 575.98px) {
-	.title {
-		font-size: 1.5rem;
-	}
 }
