@@ -186,7 +186,7 @@ footer a {
 	}
 }
 
-/*Smaller title on phone */
+/* Smaller title on phone */
 @media (max-width: 575.98px) {
 	.title {
 		font-size: 1.5rem;
