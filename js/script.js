@@ -406,3 +406,226 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+/* Tawany Araujo: Finder (Checkboxes) on page Health System*/
+
+if (document.getElementById("find-btn")) {
+
+  /* Destination link */
+
+  // A object { } keep the info as a name
+  // (income, age70...) is iqual to "value" for every checkbox on the HTML.
+  // Every service has: name and url.
+  const services = {
+    income: {
+      name: "Medical Card or GP Visit Card",
+      url: "https://www.mymedicalcard.ie"
+    },
+    age70: {
+      name: "Over 70s GP Visit Card",
+      url: "https://www2.hse.ie/services/schemes-allowances/gp-visit-cards/over-70s/"
+    },
+    under8: {
+      name: "GP Visit Card for children under 8",
+      url: "https://www2.hse.ie/services/schemes-allowances/gp-visit-cards/under-8s/"
+    },
+    longterm: {
+      name: "Long-Term Illness Scheme",
+      url: "https://www.hse.ie/services/schemes-allowances/lti/apply/"
+    },
+    medicines: {
+      name: "Drugs Payment Scheme",
+      url: "https://www2.hse.ie/services/schemes-allowances/drugs-payment-scheme/card/"
+    },
+    general: {
+      name: "GP Visit Cards (ages 8 to 69)",
+      url: "https://www2.hse.ie/services/schemes-allowances/gp-visit-cards/gp-visit-cards/"
+    }
+  };
+
+  // An array [ ] with the priority.
+  // If someone pick multiple options, the first on the list is going to show
+  // Best match
+  const priority = ["income", "age70", "under8", "longterm", "medicines", "general"];
+
+
+  /* 2: get the elements form the HTML*/
+
+  const findBtn   = document.getElementById("find-btn");        
+  const resultBox = document.getElementById("finder-result");   
+
+
+  /* 3: After clicking the button*/
+
+  // addEventListener = "when click this happens".
+  findBtn.addEventListener("click", function () {
+
+    // querySelectorAll returns ALL elements that match the selector
+    // 'input[name="need"]:checked' = inputs with name="need" that are CHECKED
+    // The result is a list (it may contain 0, 1, 2... items)
+    const tickedBoxes = document.querySelectorAll('input[name="need"]:checked');
+
+    // .length = how many items are in the list
+    // If it’s 0, the user hasn’t selected anything: notify them and stop
+    if (tickedBoxes.length === 0) {
+      resultBox.textContent = "Please tick at least one option.";
+      return;   // "return" stops the function
+    }
+
+    // Get only the "value" of each checked checkbox
+    // keep in a new list called "values".
+    const values = [];                              
+    for (let i = 0; i < tickedBoxes.length; i++) {  
+      values.push(tickedBoxes[i].value);            
+    }
+
+    // Find best match, through the priority order
+    // First one picked
+    let best = "";
+    for (let i = 0; i < priority.length; i++) {
+      // .includes() asks if this list has this value 
+      if (values.includes(priority[i])) {
+        best = priority[i];   // keep the winner
+        break;                // stops
+      }
+    }
+
+    // Display best match
+    // Contructs an HTML string by joining pieces together using the + sign.
+    // services[best] looks up the service in the object whose key is the value of "best".
+    let html = '<p class="fw-bold mb-1">Best match: ' +
+               '<a href="' + services[best].url + '" target="_blank" rel="noopener">' +
+               services[best].name + '</a></p>';
+
+    // I f more than one marked, show best option
+    if (values.length > 1) {
+      html += '<p class="mb-1">You may also want to look at:</p><ul class="mb-0">';
+
+      // Go through the priority list again
+      for (let i = 0; i < priority.length; i++) {
+        const key = priority[i];
+
+        
+				// It gets added to the list if the person has selected it (includes) AND it is not the best one (!==).
+        // "&&" means "and": both conditions must be true.
+        if (values.includes(key) && key !== best) {
+          // "+=" adds more text
+          html += '<li><a href="' + services[key].url + '" target="_blank" rel="noopener">' +
+                  services[key].name + '</a></li>';
+        }
+      }
+
+      html += '</ul>';   // finishes the list
+    }
+
+    // innerHTML writes the text as HTML (so that links work)
+    // It is safe here because the text comes from our own code, not from user input
+    resultBox.innerHTML = html;
+  });
+}
+
+//Tawany Araujo: Form - Contact page
+
+// Just works in this page
+if (document.getElementById("contact-form")) {
+
+  //1. elements from html
+  const form        = document.getElementById("contact-form");
+  const nameInput   = document.getElementById("name");
+  const emailInput  = document.getElementById("email");
+  const topicSelect = document.getElementById("topic");
+  const messageBox  = document.getElementById("message");
+  const agreeBox    = document.getElementById("agree");
+  const feedback    = document.getElementById("form-feedback");
+
+  // List with all fields
+  const allFields = [nameInput, emailInput, topicSelect, messageBox, agreeBox];
+
+  //2. when the form is submitted
+  // "submit"
+  form.addEventListener("submit", function (event) {
+
+    //the browser would reload the page upon submission (default)
+    // preventDefault() prevents this
+
+    event.preventDefault();
+
+    // Empty list to keep the errors found
+    const errors = [];
+
+    // Clears the red markings from a previous attempt
+    // "is-invalid" is the Bootstrap class that turns the field red
+    for (let i = 0; i < allFields.length; i++) {
+      allFields[i].classList.remove("is-invalid");
+    }
+
+    //3. rules
+
+    // name: .trim() remove empty spaces 
+    // this "   " (just spaces) = space .length = how many letters
+    if (nameInput.value.trim().length < 2) {
+      errors.push("Please enter your name (at least 2 characters).");
+      nameInput.classList.add("is-invalid");
+    }
+
+    // EMAIL: uses a "pattern" (regex) that describes the format of an email:
+    // ^[^\s@]+   = starts with characters (no spaces, no @)
+    // @          = followed by an @
+    // [^\s@]+    = followed by more characters (the provider, e.g., gmail)
+    // \.         = followed by a dot
+    // [^\s@]+$   = and ends with characters (e.g., com)
+    // .test() returns true if the text matches the pattern.
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(emailInput.value.trim())) {
+      errors.push("Please enter a valid email, like name@example.com.");
+      emailInput.classList.add("is-invalid");
+    }
+
+    // If the value is still empty, the person hasn't chosen anything
+    if (topicSelect.value === "") {
+      errors.push("Please choose a topic.");
+      topicSelect.classList.add("is-invalid");
+    }
+
+    // message:  at leasr 10 characteres
+    if (messageBox.value.trim().length < 10) {
+      errors.push("Your message needs at least 10 characters.");
+      messageBox.classList.add("is-invalid");
+    }
+
+    // checkbox: .checked true when marked
+    if (!agreeBox.checked) {
+      errors.push("Please tick the box to agree to be contacted.");
+      agreeBox.classList.add("is-invalid");
+    }
+
+    // show result
+
+    // If the list shows error in any item, it stops
+    if (errors.length > 0) {
+      feedback.classList.remove("text-success");
+      feedback.classList.add("text-danger");
+
+      // Our own HTML list with errors
+      // innerHTML (because it comes from our own code)
+      let html = "<strong>Please fix the following:</strong><ul class='mb-0'>";
+      for (let i = 0; i < errors.length; i++) {
+        html += "<li>" + errors[i] + "</li>";
+      }
+      html += "</ul>";
+      feedback.innerHTML = html;
+
+      return;   // it does not allow submit 
+    }
+
+    // if it gets here, all good
+    feedback.classList.remove("text-danger");
+    feedback.classList.add("text-success", "fw-bold");
+ 
+		// Here we use textContent (rather than innerHTML) because the name
+    // comes from user input. textContent treats it as plain text,
+    // so no one can inject code into your page.
+    feedback.textContent = "Thank you, " + nameInput.value.trim() + "! Your message has been sent.";
+
+    form.reset();   // clear form
+  });
+}
